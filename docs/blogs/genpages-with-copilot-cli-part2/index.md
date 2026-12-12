@@ -7,7 +7,7 @@ description: Recently I shared how you can create generative pages for model-dri
 image: /assets/banner-social.png
 status: published
 date: 2026-03-12
-tags: Power Apps, Copilot
+tags: Power Apps, GitHub Copilot
 author: ARJAN RIJSDIJK
 ---
 

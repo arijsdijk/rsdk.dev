@@ -7,7 +7,7 @@ description: Find the accessibility barriers on a Power Pages site before your u
 image: /assets/banner-social.png
 status: concept
 date: 2026-12-13
-tags: Power Pages
+tags: Power Pages, Playwright, Power Apps
 author: ARJAN RIJSDIJK
 ---
 
@@ -26,9 +26,16 @@ Allemaal vragen die we in de regel niet aan de voorkant meegeven aan AI. Maar we
 -->
 
 
-## Inleiding
+## Introduction
 
-Voordat ik in de `/audit-accessibility` skill duik, hieronder eerst een korte inleiding over accessibility, richtlijnen, wetgeving en een bruikbare tool.  
+Accessibility is essential when building websites and apps, but it doesn't always get the attention it deserves. The new `/audit-accessibility` skill for Power Pages makes it easier than ever to run an automated accessibility audit.
+
+As a big fan of Playwright and automated testing, I was excited to see Microsoft combine Playwright and axe-core with AI. It's a great example of how AI can complement proven testing tools.
+
+What surprised me most was that although the skill is part of the Power Pages plugin, the technology behind it isn't limited to Power Pages. You can use the same approach to test other websites and web apps, which makes the skill even more interesting to me.
+
+Before trying out the skill, I'll briefly cover why accessibility matters, what European legislation and WCAG say about it, and how automated accessibility testing works. Then I'll run an audit myself and show you what the skill can do in practice.
+
 
 ## About Accessibility
 
@@ -79,13 +86,12 @@ WCAG 2.2 is a key standard for developing and testing accessible websites and ap
 Learn more about [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/?utm_source=chatgpt.com).
 
 
-### axe-core
+### Axe-core
 
-axe-core is an open-source accessibility testing engine developed by Deque Systems. This JavaScript library analyzes a web page's HTML, DOM, and CSS to automatically detect accessibility issues using rules based in part on WCAG.
+Axe-core is an open-source accessibility testing engine. This JavaScript library analyzes a web page's HTML, DOM, and CSS to automatically detect accessibility issues using rules based in part on WCAG.
 
 Learn more about [axe-core](https://github.com/dequelabs/axe-core).
 
----
 
 
 ## My first attempt
@@ -108,13 +114,13 @@ Here's what that site looks like.
 
 As mentioned earlier, the `/audit-accessibility` skill is part of the Power Pages plugin. You need to install the plugin before you can use the skill. There are several ways to do this. I chose to install it through the plugin marketplace.
 
-*Add the marketplace*
+**Add the marketplace**
 
 ```
 /plugin marketplace add microsoft/power-platform-skills
 ```
 
-*Install the Power Pages plugin*
+**Install the Power Pages plugin**
 
 ```
 /plugin install power-pages@power-platform-skills
@@ -148,37 +154,96 @@ After a short wait, my first audit was complete. The results showed two **Must f
 
 
 
+### Reporting
+
+My first audit surfaced two findings right away in GitHub Copilot CLI. The skill also generated two reports.
+
+In my case, the skill saved both reports in a new folder called `/Docs`.
+
+**Markdown report**
+
+![Markdown report](./assets/2.0-report-md.png)
+
+**HTML report**
+
+![HTML report](./assets/2.1-report-html.png)
+
+The audit groups its findings into four categories:
+
+| Category | Description |
+| --- | --- |
+| **Must fix** | Serious WCAG violations that block access |
+| **Should fix** | Less severe accessibility issues |
+| **Verify** | Potential issues that need further review |
+| **Best practice** | Recommended improvements that are not confirmed WCAG violations |
+
+The audit engine also supports baseline comparisons. After making changes, you can see which issues were fixed, which remain, and whether any regressions appeared.
+
+The skill uses its own JavaScript implementation, not AI, to compare two accessibility audits deterministically.
+
+The skill saves the results of an earlier audit in a JSON file to use as a baseline. On a subsequent audit, it compares the new results against that baseline.
+
+**Baseline JSON**
+
+![Baseline JSON](./assets/2.2-report-baseline.png)
 
 
 
+## The big surprise
 
+While exploring the new skill, this part of the description immediately caught my eye:
 
-### Het rapport
+```
+Works on its own. Run it any time on a local dev server (http://localhost:5173) or a deployed site (https://contoso.powerappsportals.com).
+It doesn't depend on /create-site or /test-site, and it doesn't change how they work.
+```
 
-Dit is echt fantastsich, een mooi HTML report komt beschikbaar
+If it runs on its own, could it work outside Power Pages too?
 
-
---- 
-
-## De grote verassing
-
-Wat opviel. De hele skill is dan wel onderdeel van Power Pages, maar draait helemaal op zichzelf en is dus voor alle apps te gebruiken. 
-
-### Code app
-
-Laat het voorbeeld met een code app zien
-
-## Fix issues
-
-Uiteraard heb je met alle terugkoppelin vanuit de audioit direct context in handen om je LLm te vragen accessibility issues te verhelpen. 
+Time to put that to the test!
 
 
 
+## Another test
+
+This time, I wanted to run an accessibility audit on a code app.
+
+I used Visual Studio Code again, but this time I ran the audit from GitHub Copilot Chat.
+
+![Code app](./assets/3.1-code-start.png)
+
+
+### Audit a Code app
+
+I kept the prompt as short as possible and just invoked the skill.
+
+![Code app - Prompt](./assets/3.2-code-prompt.png)
+
+The skill again asked for the URL of the app or site I wanted to audit. It reported that it couldn't find a Power Pages site, which was exactly what I expected.
+
+I used the local development server URL again.
+
+![Code app - No Power Pages site found](./assets/3.3-code-nopowerpage.png)
+
+I chose the **full audit** again.
+
+![Code app - Audit scope](./assets/3.4-code-full.png)
+
+A few moments later, the full accessibility audit of my code app was complete. I got a summary of all the findings right in the chat, along with the same two reports as before.
+
+**HTML report: Must fix**
+
+![Code app - Must fix](./assets/3.5-code-must.png)
+
+**HTML report: Verify**
+
+![Code app - Verify](./assets/3.6-code-info.png)
 
 
 
+## Closing Thoughts
 
-
+An accessibility audit is a good starting point, but the work doesn't stop there. You still need to review the findings, assess their impact, and fix the issues. The reports give you useful context to share with an AI assistant as you work to make your website or app more accessible. Manual checks are still essential. An audit doesn't guarantee accessibility, but it can help you build a digital experience that everyone can use.
 
 
 

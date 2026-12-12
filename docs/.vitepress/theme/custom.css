@@ -207,6 +207,48 @@ body {
   line-height: 1.8;
 }
 
+.article-content table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border: 1px solid rgba(35, 47, 52, 0.15);
+  border-radius: 8px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--dark-navy);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.article-content table:focus-visible {
+  outline: 2px solid var(--dark-navy);
+  outline-offset: 3px;
+}
+
+.article-content :is(th, td) {
+  padding: 0.625rem 0.875rem;
+  text-align: start;
+  vertical-align: top;
+}
+
+.article-content thead th {
+  background-color: var(--dark-navy);
+  color: var(--cream);
+  font-family: var(--vp-font-family-base);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.article-content tbody tr:nth-child(even) {
+  background-color: rgba(35, 47, 52, 0.04);
+}
+
+.article-content tbody tr + tr > * {
+  border-top: 1px solid rgba(35, 47, 52, 0.1);
+}
+
 
 /* ===== TOC Table of contents ===== */
 
