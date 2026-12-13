@@ -1,11 +1,11 @@
 ---
 layout: BlogDetail
 sidebar: false
-title: Power Pages - Audit Accessibility
+title: Audit Accessibility for sites & apps
 subtitle: Audit Accessibility
 description: Find the accessibility barriers on a Power Pages site before your users do.
 image: /assets/banner-social.png
-status: concept
+status: published
 date: 2026-12-13
 tags: Power Pages, Playwright, Power Apps
 author: ARJAN RIJSDIJK
@@ -28,7 +28,7 @@ Allemaal vragen die we in de regel niet aan de voorkant meegeven aan AI. Maar we
 
 ## Introduction
 
-Accessibility is essential when building websites and apps, but it doesn't always get the attention it deserves. The new `/audit-accessibility` skill for Power Pages makes it easier than ever to run an automated accessibility audit.
+Accessibility is essential when building websites and apps, but it doesn't always get the attention it deserves. The new **/audit-accessibility** skill for Power Pages makes it easier than ever to run an automated accessibility audit.
 
 As a big fan of Playwright and automated testing, I was excited to see Microsoft combine Playwright and axe-core with AI. It's a great example of how AI can complement proven testing tools.
 
@@ -96,9 +96,9 @@ Learn more about [axe-core](https://github.com/dequelabs/axe-core).
 
 ## My first attempt
 
-Now that we have a better understanding of what accessibility means, it's time to try the new `/audit-accessibility` skill.
+Now that we have a better understanding of what accessibility means, it's time to try the new **/audit-accessibility** skill.
 
-A quick look at the skill in the [repository](https://github.com/microsoft/power-platform-skills/tree/main/plugins/power-pages/skills/audit-accessibility) revealed a couple of familiar tools. The skill uses `playwright-core` to automate the browser and `axe-core`, which I described earlier, to run the accessibility audit.
+A quick look at the skill in the [repository](https://github.com/microsoft/power-platform-skills/tree/main/plugins/power-pages/skills/audit-accessibility) revealed a couple of familiar tools. The skill uses **playwright-core** to automate the browser and **axe-core**, which I described earlier, to run the accessibility audit.
 
 
 ### Basic Power Pages template
@@ -116,13 +116,13 @@ As mentioned earlier, the `/audit-accessibility` skill is part of the Power Page
 
 **Add the marketplace**
 
-```
+```bash
 /plugin marketplace add microsoft/power-platform-skills
 ```
 
 **Install the Power Pages plugin**
 
-```
+```bash
 /plugin install power-pages@power-platform-skills
 ```
 
@@ -158,7 +158,7 @@ After a short wait, my first audit was complete. The results showed two **Must f
 
 My first audit surfaced two findings right away in GitHub Copilot CLI. The skill also generated two reports.
 
-In my case, the skill saved both reports in a new folder called `/Docs`.
+In my case, the skill saved both reports in a new folder called **/Docs**.
 
 **Markdown report**
 
@@ -193,10 +193,9 @@ The skill saves the results of an earlier audit in a JSON file to use as a basel
 
 While exploring the new skill, this part of the description immediately caught my eye:
 
-```
-Works on its own. Run it any time on a local dev server (http://localhost:5173) or a deployed site (https://contoso.powerappsportals.com).
-It doesn't depend on /create-site or /test-site, and it doesn't change how they work.
-```
+
+*"Works on its own. Run it any time on a local dev server (http://localhost:5173) or a deployed site (https://contoso.powerappsportals.com).*
+*It doesn't depend on /create-site or /test-site, and it doesn't change how they work."*
 
 If it runs on its own, could it work outside Power Pages too?
 

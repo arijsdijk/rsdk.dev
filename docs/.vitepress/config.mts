@@ -47,6 +47,23 @@ export default defineConfig({
   title: "arjanrijsdijk.com",
   description: "All Things Power Platform Blog",
   appearance: false,
+  markdown: {
+    theme: { light: 'github-light', dark: 'github-dark-high-contrast' },
+    config(md) {
+      const renderFence = md.renderer.rules.fence
+      md.renderer.rules.fence = (...args) => {
+        const [tokens, index] = args
+        const title = tokens[index].info.match(/\[([^\]]+)\]/)?.[1].trim()
+        const html = renderFence(...args)
+
+        // Reuse the language label so VitePress's copy button still finds the code.
+        return title
+          ? html.replace(/<span class="lang">[^<]*<\/span>/, () =>
+              `<span class="lang" v-pre>${md.utils.escapeHtml(title)}</span>`)
+          : html
+      }
+    }
+  },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/assets/logo.svg' }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/assets/logo.svg' }],
