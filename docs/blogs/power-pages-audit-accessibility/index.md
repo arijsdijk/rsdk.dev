@@ -1,7 +1,7 @@
 ---
 layout: BlogDetail
 sidebar: false
-title: Audit Accessibility for sites & apps
+title: Audit Accessibility for Power Pages
 subtitle: Audit Accessibility
 description: Find the accessibility barriers on a Power Pages site before your users do.
 image: /assets/banner-social.png
@@ -194,7 +194,7 @@ The skill saves the results of an earlier audit in a JSON file to use as a basel
 While exploring the new skill, this part of the description immediately caught my eye:
 
 
-*"Works on its own. Run it any time on a local dev server (http://localhost:5173) or a deployed site (https://contoso.powerappsportals.com).*
+*"Works on its own. Run it any time on a local dev server (`http://localhost:5173`) or a deployed site (https://contoso.powerappsportals.com).*
 *It doesn't depend on /create-site or /test-site, and it doesn't change how they work."*
 
 If it runs on its own, could it work outside Power Pages too?

@@ -77,7 +77,7 @@ Je hebt zelf ook invloed op wat er in het log zal worden gelogd. Dit kun je doen
 
 Plaats een button in je Canvas app en geef je de naam Trace. En voegt de volgende PowerFX code toe aan deze button in de unselect eigenschap. 
 
-```fx
+```txt [Power Fx]
 Trace()
 ```
 
