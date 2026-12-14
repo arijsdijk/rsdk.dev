@@ -11,21 +11,6 @@ tags: Power Pages, Playwright, Power Apps
 author: ARJAN RIJSDIJK
 ---
 
-
-
-<!-- 
-
-## Post
-
-Recent viel mijn oog op een nieuwe skill in Power Platform skills. Microsoft heeft aan de Power Pages plugin namelijk de skill /audit-accessibility toegevoegd. Een waanzinnig mooie skill die je in staat stelt om op basis van axe-core een audit te doen op je Power Pages website.
-
-Het ontwikkelen van applicaties wordst steeds makkelijker en sneller. We beschrijven de app met natural language en laten vervolgens AI het zware werk doen. In rap tempo hebben we dus een werkende website of app. Maar dan! Kan iedereen de app ook echt gebruiken, kan iemand die afhankelijk is van een screenreader ook door je website of app navigeren? Is je kleurgebruik dusdanig dat ook iemand met een visuele beperking de pagina nog goed kan lezen? Kan iemand die afhankelijk is van alleen een toetsenboord ook nog door je aanvraagformulier navigeren?
-
-Allemaal vragen die we in de regel niet aan de voorkant meegeven aan AI. Maar wel allemaal vragen die je je bij de ontwikkeling van iedere website of app zou moeten afvragen. En nee, niet alleen omdat er ook nog eens wetgeving voor is, maar vooral omdat we voor iedereen toegankelijk software willen bouwen. 
-
--->
-
-
 ## Introduction
 
 Accessibility is essential when building websites and apps, but it doesn't always get the attention it deserves. The new **/audit-accessibility** skill for Power Pages makes it easier than ever to run an automated accessibility audit.
